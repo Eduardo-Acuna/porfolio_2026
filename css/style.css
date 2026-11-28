@@ -1729,14 +1729,6 @@ html {
 
 }
 
-/* En pantallas angostas el texto justificado deja huecos entre palabras: mejor alineado a la izquierda */
-@media (max-width: 600px) {
-  .sobre-texto p {
-    text-align: left;
-  }
-
-}
-
 /* =====================================================
    FOOTER
    ===================================================== */

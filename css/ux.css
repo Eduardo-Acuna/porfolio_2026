@@ -642,6 +642,16 @@ dialog.cert-modal.is-demo .cert-modal-close {
   }
 
 }
+.footer-privacy {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-w);
+  margin: 24px auto 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--mustard);
+  text-align: left;
+}
+
 .privacy-settings {
   padding: 0;
   border: 0;
@@ -651,7 +661,10 @@ dialog.cert-modal.is-demo .cert-modal-close {
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
-  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .footer-privacy { text-align: center; }
 }
 
 .privacy-banner {
@@ -753,7 +766,4 @@ dialog.cert-modal.is-demo .cert-modal-close {
   background: var(--mustard);
   border-color: var(--mustard) !important;
   color: #1c1c1c !important;
-}
-@media (max-width: 900px) {
-  .footer-brand .privacy-settings { order: 3; margin-top: 0; }
 }
