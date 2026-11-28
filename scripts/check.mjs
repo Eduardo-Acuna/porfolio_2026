@@ -49,7 +49,8 @@ for (const match of html.matchAll(/srcset="([^"]+)"/g)) {
 }
 // Carousels must not download full certificates or large screenshots as previews.
 const previews = [...html.matchAll(/<img\b[^>]*src="(assets\/img\/(?:certificados|proyectos)\/[^\"]+)"/g)];
-assert.equal(previews.length, 25);
+const carouselCards = [...html.matchAll(/<article\b[^>]*class="(?:cert-card|proyecto-card)"/g)];
+assert.equal(previews.length, carouselCards.length, 'Each carousel card must have a preview');
 for (const [, preview] of previews) {
   assert(preview.endsWith('.thumb.webp'), `Use a thumbnail in the carousel: ${preview}`);
   assert((await stat(`dist/${preview}`)).size < 100_000, `Preview exceeds 100 KB: ${preview}`);
