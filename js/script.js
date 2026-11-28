@@ -97,15 +97,33 @@ document.addEventListener('DOMContentLoaded', () => {
   function nearest(track, values) {
     return values.reduce((best, value, i) => Math.abs(value - track.scrollLeft) < Math.abs(values[best] - track.scrollLeft) ? i : best, 0);
   }
-  function makeScrollByCard(track) {
+  function visibleCertificateCount(track) {
+    const card = track.querySelector('.cert-card');
+    if (!card) return 1;
+    if (getComputedStyle(card).scrollSnapAlign === 'center') return 1;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap) || 0;
+    const width = card.getBoundingClientRect().width;
+    const available = track.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    return width > 0 ? Math.max(1, Math.floor((available + gap + 1) / (width + gap))) : 1;
+  }
+  function certificatePagePositions(track) {
+    const values = positions(track);
+    const count = visibleCertificateCount(track);
+    const pages = values.filter((_, index) => index % count === 0);
+    const last = values[values.length - 1];
+    if (pages[pages.length - 1] !== last) pages.push(last);
+    return pages;
+  }
+  function makeScrollByCard(track, byVisibleCount = false) {
     return direction => {
       if (!track) return;
-      const values = positions(track);
+      const values = byVisibleCount ? certificatePagePositions(track) : positions(track);
       const index = Math.max(0, Math.min(values.length - 1, nearest(track, values) + direction));
       track.scrollTo({left: values[index], behavior: scrollBehavior()});
     };
   }
-  function setupCarouselDots(track, dots) {
+  function setupCarouselDots(track, dots, getPositions = positions) {
     if (!track || !dots) return;
     const prev = document.getElementById(track.id === 'certTrack' ? 'certPrev' : 'proyPrev');
     const next = document.getElementById(track.id === 'certTrack' ? 'certNext' : 'proyNext');
@@ -124,12 +142,12 @@ document.addEventListener('DOMContentLoaded', () => {
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
     }
     function build() {
-      values = positions(track);
+      values = getPositions(track);
       dots.replaceChildren(...values.map((value,i) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'carousel-dot';
-        dot.setAttribute('aria-label', `Ir a la posición ${i+1} de ${values.length}`);
+        dot.setAttribute('aria-label', `Ir al grupo ${i+1} de ${values.length}`);
         dot.setAttribute('aria-controls', track.id);
         dot.addEventListener('click', () => track.scrollTo({left: value, behavior: scrollBehavior()}));
         return dot;
@@ -148,9 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtn = document.getElementById('certNext');
   const certDots = document.getElementById('certDots');
   const scrollByCard = makeScrollByCard(track);
+  const scrollByPage = makeScrollByCard(track, true);
 
-  if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollByPage(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollByPage(1));
 
   if (track) {
     track.addEventListener('keydown', (e) => {
@@ -158,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByCard(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCard(1); }
     });
-    setupCarouselDots(track, certDots);
+    setupCarouselDots(track, certDots, certificatePagePositions);
   }
 
   // --- Proyectos ---
