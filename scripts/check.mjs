@@ -37,7 +37,7 @@ for (const file of files) {
   assertPublicPath(file.slice('dist/'.length));
   if (/\.(?:html|css|js|svg)$/.test(file)) assertNoSecrets(await readFile(file, 'utf8'), file);
 }
-assert(files.every(file => !/\.(?:gif|env|py|mjs|md)$/.test(file)), 'Non-public source found in dist');
+assert(files.every(file => file === 'dist/assets/img/intro-edu-bucle.gif' || !/\.(?:gif|env|py|mjs|md)$/.test(file)), 'Non-public source found in dist');
 assert(!files.some(file => file.includes('/.')), 'Hidden files in dist');
 for (const match of html.matchAll(/(?:src|href|poster|data-demo-video)="([^"#]+)"/g)) {
   const ref = match[1];

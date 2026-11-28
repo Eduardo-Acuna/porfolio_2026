@@ -6,17 +6,14 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: var(--section-bg);
+  background: #fff;
   overflow: hidden;
 }
-.page-loader video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
+.page-loader > img {
+  width: min(560px, 85vw);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
   object-position: center;
   pointer-events: none;
 }
@@ -35,7 +32,7 @@
   border: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-loader video { visibility: hidden; }
+  .page-loader > img { visibility: hidden; }
 }
 
 .carousel-btn, .carousel-btn:hover, .scroll-top, .scroll-top:hover, :root[data-theme="dark"] .carousel-btn:hover {
@@ -267,16 +264,17 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  background: #fff;
 }
 
-.image-status .loading-animation video {
+.image-status .loading-animation img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transform: none;
 }
@@ -303,16 +301,17 @@
   height: 100%;
   margin: 0;
   overflow: hidden;
+  background: #fff;
 }
 
-dialog.cert-modal.is-loading .loading-animation video {
+dialog.cert-modal.is-loading .loading-animation img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   max-height: none;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   aspect-ratio: auto;
   pointer-events: none;
@@ -699,14 +698,61 @@ dialog.cert-modal.is-demo .cert-modal-close {
   font-family: var(--font-mono);
   font-weight: 700;
 }
+:root[data-theme="dark"] .privacy-actions #privacyReject {
+  background: #383833;
+  border-color: #a6a69b;
+  color: #fff;
+}
+:root[data-theme="dark"] .privacy-actions #privacyReject:hover {
+  background: var(--mustard-light);
+  border-color: var(--mustard-light);
+  color: var(--on-accent);
+}
 .privacy-actions button:hover {
   background: var(--mustard);
   border-color: var(--mustard);
   color: var(--on-accent);
 }
 :root[data-theme="dark"] .privacy-actions #privacyAccept:hover {
-  background: var(--mustard-light);
-  border-color: var(--mustard-light);
+  background: #50504a;
+  border-color: #c2c2b8;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-demo,
+:root[data-theme="dark"] .privacy-actions #privacyAccept {
+  background: #383833;
+  border-color: #a6a69b !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .btn-demo:hover,
+:root[data-theme="dark"] .social-pill:hover,
+:root[data-theme="dark"] .btn-repo:hover,
+:root[data-theme="dark"] .privacy-actions #privacyReject:hover {
+  background: #50504a;
+  border-color: #c2c2b8 !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-demo {
+  background: #e5e7eb;
+  border-color: #e5e7eb !important;
+  color: #1c1c1c !important;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .btn-demo:hover,
+:root[data-theme="dark"] .social-pill:hover,
+:root[data-theme="dark"] .btn-repo:hover,
+:root[data-theme="dark"] .privacy-actions #privacyAccept:hover,
+:root[data-theme="dark"] .privacy-actions #privacyReject:hover {
+  background: var(--mustard);
+  border-color: var(--mustard) !important;
+  color: #1c1c1c !important;
 }
 @media (max-width: 900px) {
   .footer-brand .privacy-settings { order: 3; margin-top: 0; }

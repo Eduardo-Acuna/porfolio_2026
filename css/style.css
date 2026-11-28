@@ -1564,6 +1564,20 @@ html {
   box-shadow: 0 8px 24px var(--mustard-glow);
 }
 
+:root[data-theme="dark"] .social-pill,
+:root[data-theme="dark"] .btn-repo {
+  background: #383833;
+  border-color: #a6a69b !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .social-pill:hover,
+:root[data-theme="dark"] .btn-repo:hover {
+  background: var(--mustard-light);
+  border-color: var(--mustard-light) !important;
+  color: var(--on-accent) !important;
+}
+
 @media (max-width: 600px) {
   .proyectos {
     padding-top: 40px;

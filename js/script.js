@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   animateOnScroll('.skill-block', 0.1);
   animateOnScroll('.sobre-texto, .sobre-fotos', 0.1);
   animateOnScroll('.section-title', 0);
-  animateOnScroll('.footer-grid > div', 0.08);
+  animateOnScroll('.footer-grid > *', 0.08);
 
   // ============ BARRA DE PROGRESO DE SCROLL ============
   const progressBar = document.getElementById('scrollProgressBar');
