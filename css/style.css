@@ -1800,6 +1800,7 @@ html {
 .footer-logo-img {
   height: 60px;
   width: auto;
+  transform: translateY(5px);
 }
 
 .footer-text {
@@ -1918,6 +1919,8 @@ html {
   background: var(--mustard);
 }
 
+.footer-brand-title::after { display: none; }
+
 .footer-nav a {
   display: flex;
   align-items: center;
@@ -1953,7 +1956,7 @@ html {
   .footer-brand { display: contents; }
   .footer-brand-title { order: 0; height: auto; margin: 0; }
   .footer-brand-title::after { display: none; }
-  .footer-logo-img { height: 52px; }
+  .footer-logo-img { height: 52px; transform: none; }
   .footer-brand .footer-socials {
     order: 2;
     justify-content: center;
@@ -1972,7 +1975,7 @@ html {
   .footer-contact a { justify-content: center; min-height: 0; padding: 0; font-size: 12px; gap: 7px; }
   .footer-contact svg { width: 16px; height: 16px; flex-basis: 16px; }
   .footer-copyright {
-    order: 3;
+    order: 4;
     display: flex;
     flex-direction: column;
     align-items: center;

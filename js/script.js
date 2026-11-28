@@ -59,14 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // Preferencias de privacidad: solo se recuerda el tema con autorización.
   const privacyBanner = document.getElementById('privacyBanner');
   const privacySettings = document.getElementById('privacySettings');
+  let privacyOpenedFromSettings = false;
   let savedPreference = null;
   try { savedPreference = localStorage.getItem('portfolio-preferences'); } catch {}
   if (privacyBanner && savedPreference !== 'accepted' && savedPreference !== 'rejected') {
     privacyBanner.hidden = false;
   }
   privacySettings?.addEventListener('click', () => {
+    privacyOpenedFromSettings = true;
     privacyBanner.hidden = false;
-    document.getElementById('privacyAccept')?.focus();
+    document.getElementById('privacyAccept')?.focus({ preventScroll: true });
   });
   function setPrivacyPreference(accepted) {
     try {
@@ -75,7 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
       else localStorage.removeItem('portfolio-theme');
     } catch {}
     privacyBanner.hidden = true;
-    privacySettings?.focus();
+    const focusTarget = privacyOpenedFromSettings ? privacySettings : document.getElementById('contenido');
+    focusTarget?.focus({ preventScroll: true });
+    privacyOpenedFromSettings = false;
   }
   document.getElementById('privacyAccept')?.addEventListener('click', () => setPrivacyPreference(true));
   document.getElementById('privacyReject')?.addEventListener('click', () => setPrivacyPreference(false));
