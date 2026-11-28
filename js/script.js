@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Keep long certificate carousels compact, with the current position visible.
         dot.hidden = i < firstVisible || i >= firstVisible + 7;
         dot.classList.toggle('active', i === index);
+        dot.classList.toggle('visited', i < index);
         dot.setAttribute('aria-current', i === index ? 'true' : 'false');
       });
       prev.disabled = track.scrollLeft <= 2;

@@ -206,10 +206,10 @@
 .carousel-dots .carousel-dot, .carousel-dots .carousel-dot.active {
   display: grid;
   place-items: center;
-  flex: 0 0 24px;
-  width: 24px;
+  flex: 0 0 18px;
+  width: 18px;
   height: 28px;
-  min-width: 24px;
+  min-width: 18px;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -220,21 +220,25 @@
 
 .carousel-dots .carousel-dot::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--mustard);
   border-radius: 999px;
-  background: var(--dot);
-  transition: width .2s ease, background-color .2s ease;
+  background: transparent;
+  transition: background-color .2s ease;
 }
 
+.carousel-dots .carousel-dot.visited::before,
 .carousel-dots .carousel-dot.active::before {
-  width: 18px;
   background: var(--mustard);
 }
 
 .carousel-dots .carousel-dot:hover::before {
-  background: var(--mustard);
+  background: var(--mustard-light);
 }
+
+.carousel-dots .carousel-dot[hidden] { display: none; }
 
 .cert-thumb, .proyecto-thumb, .hero-illustration {
   position: relative;
