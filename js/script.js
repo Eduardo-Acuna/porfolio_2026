@@ -46,11 +46,39 @@ document.addEventListener('DOMContentLoaded', () => {
       // La clase habilita una transición suave de colores solo durante el cambio
       rootEl.classList.add('theme-transition');
       applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      try { localStorage.setItem('portfolio-theme', rootEl.dataset.theme); } catch {}
+      try {
+        if (localStorage.getItem('portfolio-preferences') === 'accepted') {
+          localStorage.setItem('portfolio-theme', rootEl.dataset.theme);
+        }
+      } catch {}
       clearTimeout(themeTimer);
       themeTimer = setTimeout(() => rootEl.classList.remove('theme-transition'), 450);
     });
   }
+
+  // Preferencias de privacidad: solo se recuerda el tema con autorización.
+  const privacyBanner = document.getElementById('privacyBanner');
+  const privacySettings = document.getElementById('privacySettings');
+  let savedPreference = null;
+  try { savedPreference = localStorage.getItem('portfolio-preferences'); } catch {}
+  if (privacyBanner && savedPreference !== 'accepted' && savedPreference !== 'rejected') {
+    privacyBanner.hidden = false;
+  }
+  privacySettings?.addEventListener('click', () => {
+    privacyBanner.hidden = false;
+    document.getElementById('privacyAccept')?.focus();
+  });
+  function setPrivacyPreference(accepted) {
+    try {
+      localStorage.setItem('portfolio-preferences', accepted ? 'accepted' : 'rejected');
+      if (accepted) localStorage.setItem('portfolio-theme', rootEl.dataset.theme);
+      else localStorage.removeItem('portfolio-theme');
+    } catch {}
+    privacyBanner.hidden = true;
+    privacySettings?.focus();
+  }
+  document.getElementById('privacyAccept')?.addEventListener('click', () => setPrivacyPreference(true));
+  document.getElementById('privacyReject')?.addEventListener('click', () => setPrivacyPreference(false));
 
   // ============ CARRUSELES (CERTIFICADOS Y PROYECTOS) ============
 

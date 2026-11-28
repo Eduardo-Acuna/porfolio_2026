@@ -1,6 +1,12 @@
 (() => {
   let theme;
-  try { theme = localStorage.getItem('portfolio-theme'); } catch { /* Storage may be disabled. */ }
+  try {
+    if (localStorage.getItem('portfolio-preferences') === 'accepted') {
+      theme = localStorage.getItem('portfolio-theme');
+    } else {
+      localStorage.removeItem('portfolio-theme');
+    }
+  } catch { /* Storage may be disabled. */ }
   if (theme !== 'light' && theme !== 'dark') {
     theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }

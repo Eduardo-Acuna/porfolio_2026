@@ -690,6 +690,7 @@
           <div class="footer-copyright">
             <p class="footer-text">© 2026 Eduardo Acuño G.</p>
             <p class="footer-text"> Todos los derechos reservados.</p>
+            <button type="button" class="privacy-settings" id="privacySettings">Privacidad y preferencias</button>
           </div>
           <div class="footer-socials">
 
@@ -760,6 +761,22 @@
 
       </div>
     </footer>
+
+    <section class="privacy-banner" id="privacyBanner" aria-labelledby="privacyTitle" hidden>
+      <h2 id="privacyTitle">Privacidad y preferencias</h2>
+      <p>Podés elegir si este sitio recuerda el tema claro u oscuro en tu dispositivo. Si rechazás, el sitio funciona igual, pero no recordará el tema entre visitas.</p>
+      <details>
+        <summary>Más información sobre privacidad</summary>
+        <p>Guardamos tu elección de privacidad en el almacenamiento local para respetarla en próximas visitas. Si aceptás, también se guarda el tema. Podés cambiar tu elección desde el pie de página o borrar estos datos desde tu navegador.</p>
+        <p>El navegador puede guardar archivos del sitio en caché para cargarlo más rápido; podés administrarla desde la configuración de tu navegador. Esta elección no controla la caché.</p>
+        <p>El alojamiento en Vercel puede procesar datos técnicos, como tu dirección IP, para ofrecer y proteger el servicio. Las fuentes de Google Fonts y los íconos de cdnjs se cargan desde servidores externos, que reciben solicitudes de tu navegador. Al abrir enlaces externos se aplican las políticas de esos servicios.</p>
+        <p>Responsable del sitio: Eduardo Acuña. Consultas de privacidad: <a href="mailto:eduardoacunag2020@gmail.com">eduardoacunag2020@gmail.com</a>.</p>
+      </details>
+      <div class="privacy-actions">
+        <button type="button" id="privacyAccept">Aceptar preferencia</button>
+        <button type="button" id="privacyReject">Rechazar preferencia</button>
+      </div>
+    </section>
 
     <!-- ================= VISOR DE CERTIFICADOS Y DEMOS ================= -->
     <dialog class="cert-modal" id="certModal" aria-labelledby="modalTitle">
