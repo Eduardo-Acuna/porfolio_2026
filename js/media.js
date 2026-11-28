@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); }
   });
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
-  const loaderTemplate = document.querySelector('#pageLoader video');
+  const loaderTemplate = document.querySelector('#pageLoader img');
   const animationTimers = new WeakMap();
   function scheduleAnimation(container) {
     animationTimers.set(container, setTimeout(() => {
@@ -22,11 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const animation = document.createElement('span');
       animation.className = 'loading-animation';
       animation.setAttribute('aria-hidden', 'true');
-      const video = loaderTemplate.cloneNode(true);
-      video.removeAttribute('src');
-      animation.append(video);
+      const image = loaderTemplate.cloneNode(true);
+      animation.append(image);
       container.prepend(animation);
-      window.portfolioLoading.start(video);
     }, 350));
   }
   const animationObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -47,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(animationTimers.get(container));
     const animation = container.querySelector('.loading-animation');
     if (animation) {
-      window.portfolioLoading.stop(animation.querySelector('video'));
       animation.remove();
     }
   }

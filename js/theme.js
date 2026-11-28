@@ -1,69 +1,76 @@
 (() => {
   let theme;
-  try { theme = localStorage.getItem('portfolio-theme'); } catch { /* Storage may be disabled. */ }
+  try {
+    if (localStorage.getItem('portfolio-preferences') === 'accepted') {
+      theme = localStorage.getItem('portfolio-theme');
+    } else {
+      localStorage.removeItem('portfolio-theme');
+    }
+  } catch { /* Storage may be disabled. */ }
   if (theme !== 'light' && theme !== 'dark') {
-    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = 'light';
   }
   document.documentElement.dataset.theme = theme;
 
-  // Video keeps the original animation without downloading a multi-megabyte GIF.
-  window.portfolioLoading = {
-    start(video) {
-      if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-          window.navigator?.connection?.saveData) return;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = 'none';
-      video.src = window.matchMedia('(max-width: 820px)').matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-      video.play().catch(() => {});
-    },
-    stop(video) {
-      if (!video) return;
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-    },
-  };
-
-  // Reveal only on slower loads; the page stays usable without JavaScript.
-  let finished = document.readyState === 'complete';
+  // Show the introduction on the first visit and while initial resources load.
+  let finished = false;
   let revealTimer;
-  let cutoffTimer;
+  let presentationTimer;
+  let pageReady = false;
+  let presentationComplete = false;
+  let firstVisit = true;
+  try { firstVisit = localStorage.getItem('portfolio-intro-seen') !== 'yes'; } catch {}
+  presentationComplete = !firstVisit;
   const dismissLoader = () => {
     finished = true;
     clearTimeout(revealTimer);
-    clearTimeout(cutoffTimer);
+    clearTimeout(presentationTimer);
     document.documentElement.classList.remove('page-is-loading');
     const loader = document.getElementById('pageLoader');
-    if (loader) {
-      loader.hidden = true;
-      window.portfolioLoading.stop(loader.querySelector('video'));
-    }
+    if (loader) loader.hidden = true;
   };
-  window.addEventListener('load', dismissLoader, {once: true});
+  const finishWhenReady = () => {
+    if (pageReady && presentationComplete) dismissLoader();
+  };
+  const ready = async () => {
+    if (document.fonts?.ready) await document.fonts.ready.catch(() => {});
+    const images = [...document.querySelectorAll('img:not([loading="lazy"])')];
+    await Promise.allSettled(images.map(image => image.decode ? image.decode() : Promise.resolve()));
+    pageReady = true;
+    finishWhenReady();
+  };
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready, {once: true});
   window.addEventListener('pageshow', event => {
     if (event.persisted) dismissLoader();
   });
   document.addEventListener('DOMContentLoaded', () => {
     if (finished) return;
-    const loader = document.getElementById('pageLoader');
-    if (!loader) return;
-    const hero = document.querySelector('.hero-name-img');
-    if (!hero || hero.complete) { dismissLoader(); return; }
-    hero.addEventListener('load', dismissLoader, {once: true});
-    hero.addEventListener('error', dismissLoader, {once: true});
-    revealTimer = setTimeout(() => {
+    const showLoader = () => {
       if (finished) return;
+      const loader = document.getElementById('pageLoader');
+      if (!loader) return;
       loader.hidden = false;
       document.documentElement.classList.add('page-is-loading');
-      window.portfolioLoading.start(loader.querySelector('video'));
-    }, 180);
-    // Do not wait for offscreen images, fonts or decorative backgrounds.
-    cutoffTimer = setTimeout(dismissLoader, 1500);
+    };
+    if (firstVisit) {
+      showLoader();
+      const image = document.querySelector('#pageLoader img');
+      const startPresentation = () => {
+        if (finished || presentationTimer) return;
+        presentationTimer = setTimeout(() => {
+          presentationComplete = true;
+          try { localStorage.setItem('portfolio-intro-seen', 'yes'); } catch {}
+          finishWhenReady();
+        }, 2500);
+      };
+      if (!image || image.complete) startPresentation();
+      else {
+        image.addEventListener('load', startPresentation, {once: true});
+        image.addEventListener('error', startPresentation, {once: true});
+      }
+    } else {
+      revealTimer = setTimeout(showLoader, 180);
+    }
   }, {once: true});
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') dismissLoader();
-  });
 })();

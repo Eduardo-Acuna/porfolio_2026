@@ -12,7 +12,7 @@ export function assertPublicPath(file) {
       path.posix.isAbsolute(file) || file.split('/').some(part => !part || part.startsWith('.'))) {
     throw new Error(`Unsafe public path: ${file}`);
   }
-  if (!publicCode.has(file) && !(file.startsWith('assets/') && assetExtensions.has(path.posix.extname(file)))) {
+  if (!publicCode.has(file) && file !== 'assets/img/intro-edu-bucle.gif' && !(file.startsWith('assets/') && assetExtensions.has(path.posix.extname(file)))) {
     throw new Error(`File type not allowed in production: ${file}`);
   }
 }

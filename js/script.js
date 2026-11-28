@@ -46,11 +46,43 @@ document.addEventListener('DOMContentLoaded', () => {
       // La clase habilita una transición suave de colores solo durante el cambio
       rootEl.classList.add('theme-transition');
       applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      try { localStorage.setItem('portfolio-theme', rootEl.dataset.theme); } catch {}
+      try {
+        if (localStorage.getItem('portfolio-preferences') === 'accepted') {
+          localStorage.setItem('portfolio-theme', rootEl.dataset.theme);
+        }
+      } catch {}
       clearTimeout(themeTimer);
       themeTimer = setTimeout(() => rootEl.classList.remove('theme-transition'), 450);
     });
   }
+
+  // Preferencias de privacidad: solo se recuerda el tema con autorización.
+  const privacyBanner = document.getElementById('privacyBanner');
+  const privacySettings = document.getElementById('privacySettings');
+  let privacyOpenedFromSettings = false;
+  let savedPreference = null;
+  try { savedPreference = localStorage.getItem('portfolio-preferences'); } catch {}
+  if (privacyBanner && savedPreference !== 'accepted' && savedPreference !== 'rejected') {
+    privacyBanner.hidden = false;
+  }
+  privacySettings?.addEventListener('click', () => {
+    privacyOpenedFromSettings = true;
+    privacyBanner.hidden = false;
+    document.getElementById('privacyAccept')?.focus({ preventScroll: true });
+  });
+  function setPrivacyPreference(accepted) {
+    try {
+      localStorage.setItem('portfolio-preferences', accepted ? 'accepted' : 'rejected');
+      if (accepted) localStorage.setItem('portfolio-theme', rootEl.dataset.theme);
+      else localStorage.removeItem('portfolio-theme');
+    } catch {}
+    privacyBanner.hidden = true;
+    const focusTarget = privacyOpenedFromSettings ? privacySettings : document.getElementById('contenido');
+    focusTarget?.focus({ preventScroll: true });
+    privacyOpenedFromSettings = false;
+  }
+  document.getElementById('privacyAccept')?.addEventListener('click', () => setPrivacyPreference(true));
+  document.getElementById('privacyReject')?.addEventListener('click', () => setPrivacyPreference(false));
 
   // ============ CARRUSELES (CERTIFICADOS Y PROYECTOS) ============
 
@@ -65,15 +97,33 @@ document.addEventListener('DOMContentLoaded', () => {
   function nearest(track, values) {
     return values.reduce((best, value, i) => Math.abs(value - track.scrollLeft) < Math.abs(values[best] - track.scrollLeft) ? i : best, 0);
   }
-  function makeScrollByCard(track) {
+  function visibleCertificateCount(track) {
+    const card = track.querySelector('.cert-card');
+    if (!card) return 1;
+    if (getComputedStyle(card).scrollSnapAlign === 'center') return 1;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap) || 0;
+    const width = card.getBoundingClientRect().width;
+    const available = track.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    return width > 0 ? Math.max(1, Math.floor((available + gap + 1) / (width + gap))) : 1;
+  }
+  function certificatePagePositions(track) {
+    const values = positions(track);
+    const count = visibleCertificateCount(track);
+    const pages = values.filter((_, index) => index % count === 0);
+    const last = values[values.length - 1];
+    if (pages[pages.length - 1] !== last) pages.push(last);
+    return pages;
+  }
+  function makeScrollByCard(track, byVisibleCount = false) {
     return direction => {
       if (!track) return;
-      const values = positions(track);
+      const values = byVisibleCount ? certificatePagePositions(track) : positions(track);
       const index = Math.max(0, Math.min(values.length - 1, nearest(track, values) + direction));
       track.scrollTo({left: values[index], behavior: scrollBehavior()});
     };
   }
-  function setupCarouselDots(track, dots) {
+  function setupCarouselDots(track, dots, getPositions = positions) {
     if (!track || !dots) return;
     const prev = document.getElementById(track.id === 'certTrack' ? 'certPrev' : 'proyPrev');
     const next = document.getElementById(track.id === 'certTrack' ? 'certNext' : 'proyNext');
@@ -85,18 +135,19 @@ document.addEventListener('DOMContentLoaded', () => {
         // Keep long certificate carousels compact, with the current position visible.
         dot.hidden = i < firstVisible || i >= firstVisible + 7;
         dot.classList.toggle('active', i === index);
+        dot.classList.toggle('visited', i < index);
         dot.setAttribute('aria-current', i === index ? 'true' : 'false');
       });
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
     }
     function build() {
-      values = positions(track);
+      values = getPositions(track);
       dots.replaceChildren(...values.map((value,i) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'carousel-dot';
-        dot.setAttribute('aria-label', `Ir a la posición ${i+1} de ${values.length}`);
+        dot.setAttribute('aria-label', `Ir al grupo ${i+1} de ${values.length}`);
         dot.setAttribute('aria-controls', track.id);
         dot.addEventListener('click', () => track.scrollTo({left: value, behavior: scrollBehavior()}));
         return dot;
@@ -115,9 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtn = document.getElementById('certNext');
   const certDots = document.getElementById('certDots');
   const scrollByCard = makeScrollByCard(track);
+  const scrollByPage = makeScrollByCard(track, true);
 
-  if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollByPage(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollByPage(1));
 
   if (track) {
     track.addEventListener('keydown', (e) => {
@@ -125,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByCard(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCard(1); }
     });
-    setupCarouselDots(track, certDots);
+    setupCarouselDots(track, certDots, certificatePagePositions);
   }
 
   // --- Proyectos ---
@@ -216,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
   animateOnScroll('.skill-block', 0.1);
   animateOnScroll('.sobre-texto, .sobre-fotos', 0.1);
   animateOnScroll('.section-title', 0);
-  animateOnScroll('.footer-grid > div', 0.08);
+  animateOnScroll('.footer-grid > *', 0.08);
 
   // ============ BARRA DE PROGRESO DE SCROLL ============
   const progressBar = document.getElementById('scrollProgressBar');
