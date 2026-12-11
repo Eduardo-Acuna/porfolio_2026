@@ -16,5 +16,5 @@ node_modules
 *.sqlite
 *.sqlite3
 *.log
-assets/cerificados
+originales-locales
 assets/img/proyectos/*.gif

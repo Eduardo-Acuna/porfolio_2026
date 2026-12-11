@@ -14,41 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); }
   });
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
-  const loaderTemplate = document.querySelector('#pageLoader img');
-  const animationTimers = new WeakMap();
-  function scheduleAnimation(container) {
-    animationTimers.set(container, setTimeout(() => {
-      if (!container.closest('.is-loading') || container.querySelector('.loading-animation')) return;
-      const animation = document.createElement('span');
-      animation.className = 'loading-animation';
-      animation.setAttribute('aria-hidden', 'true');
-      const image = loaderTemplate.cloneNode(true);
-      animation.append(image);
-      container.prepend(animation);
-    }, 350));
-  }
-  const animationObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      animationObserver.unobserve(entry.target);
-      scheduleAnimation(entry.target);
-    }
-  }) : null;
-  function addLoadingAnimation(container) {
-    if (!loaderTemplate || window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        window.navigator?.connection?.saveData) return;
-    if (animationObserver) animationObserver.observe(container);
-    else scheduleAnimation(container);
-  }
-  function removeLoadingAnimation(container) {
-    animationObserver?.unobserve(container);
-    clearTimeout(animationTimers.get(container));
-    const animation = container.querySelector('.loading-animation');
-    if (animation) {
-      animation.remove();
-    }
-  }
   document.querySelectorAll('.cert-thumb, .proyecto-thumb, .foto-principal, .hero-illustration').forEach(frame => {
+    if (frame.closest('.carousel-edge-preview')) return;
     const img = frame.querySelector('img');
     if (!img) return;
     const label = document.createElement('span');
@@ -63,14 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const failed = img.naturalWidth === 0;
       frame.classList.toggle('image-failed', failed);
       message.textContent = failed ? 'Vista previa no disponible' : '';
-      removeLoadingAnimation(label);
     };
     img.addEventListener('load', settle);
     img.addEventListener('error', settle);
-    if (img.complete) settle(); else {
-      frame.classList.add('is-loading');
-      addLoadingAnimation(label);
-    }
+    if (img.complete) settle();
+    else frame.classList.add('is-loading');
   });
   const modal = document.getElementById('certModal');
   const slot = document.getElementById('modalMedia');
@@ -87,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const video = slot.querySelector('video');
     if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
     slot.replaceChildren();
-    removeLoadingAnimation(status.parentElement);
   }
   function load() {
     clear();
@@ -95,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
     retry.hidden = true;
     modal.setAttribute('aria-busy', 'true');
     modal.classList.add('is-loading');
-    addLoadingAnimation(status.parentElement);
     status.textContent = current.video ? 'Cargando demo…' : 'Cargando certificado…';
     const media = document.createElement(current.video ? 'video' : 'img');
     media.hidden = true;
@@ -104,7 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(timer);
       modal.setAttribute('aria-busy', 'false');
       modal.classList.remove('is-loading');
-      removeLoadingAnimation(status.parentElement);
       status.textContent = 'No se pudo cargar el archivo. Comprobá tu conexión y volvé a intentar.';
       retry.hidden = false;
     };
@@ -113,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(timer);
       modal.setAttribute('aria-busy', 'false');
       modal.classList.remove('is-loading');
-      removeLoadingAnimation(status.parentElement);
       media.hidden = false;
       status.textContent = '';
       retry.hidden = true;
@@ -140,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     timer = setTimeout(failed, 30000);
     media.src = current.url;
   }
-  document.querySelectorAll('.cert-card .link-arrow, .btn-demo[data-demo-video]').forEach(link => {
+  document.querySelectorAll('.cert-card .link-arrow[href], .btn-demo[data-demo-video]').forEach(link => {
     link.addEventListener('click', e => {
       if (typeof modal.showModal !== 'function') return;
       const video = link.hasAttribute('data-demo-video');

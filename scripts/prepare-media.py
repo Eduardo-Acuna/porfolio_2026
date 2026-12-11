@@ -5,7 +5,7 @@ from PIL import Image
 import imageio_ffmpeg
 
 root = Path(__file__).resolve().parents[1]
-for name, width in [('inicio1', 1100), ('inicio-reponsive', 720), ('inicio3', 720), ('sobremi1', 900), ('fondo5', 600), ('logo-vii', 160)]:
+for name, width in [('inicio1', 1100), ('inicio3', 720), ('fondo5', 600), ('logo-vii', 160)]:
     source = root / f'assets/img/{name}.png'
     target = source.with_suffix('.webp')
     with Image.open(source) as image:

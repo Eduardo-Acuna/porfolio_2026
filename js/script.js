@@ -84,6 +84,96 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('privacyAccept')?.addEventListener('click', () => setPrivacyPreference(true));
   document.getElementById('privacyReject')?.addEventListener('click', () => setPrivacyPreference(false));
 
+  // ============ FILAS DE HABILIDADES Y HERRAMIENTAS ============
+  const canHover = window.matchMedia('(hover: hover)');
+  const tabletLayout = window.matchMedia('(min-width: 761px) and (max-width: 1199px)');
+  document.querySelectorAll('.chip-viewport').forEach(viewport => {
+    const track = viewport.querySelector('.chip-box');
+    const chips = [...track.children];
+    const firstRowCopy = document.createElement('div');
+    firstRowCopy.className = 'chip-first-row-copy';
+    firstRowCopy.setAttribute('aria-hidden', 'true');
+    let chipOffsets = [];
+    let rows = [];
+    let isVisible = !('IntersectionObserver' in window);
+    let timer;
+    let slide;
+
+    function stopSlide() {
+      slide?.cancel();
+      slide = null;
+      viewport.classList.remove('is-sliding');
+    }
+
+    function advance() {
+      const copyOffset = firstRowCopy.offsetTop;
+      if (viewport.scrollTop >= copyOffset - 1) viewport.scrollTop = 0;
+
+      const start = viewport.scrollTop;
+      const next = rows.find(offset => offset > start + 1);
+      const distance = (next ?? copyOffset) - start;
+      viewport.classList.add('is-sliding');
+      slide = track.animate(
+        [{transform: 'translateY(0)'}, {transform: `translateY(-${distance}px)`}],
+        {duration: 620, easing: 'cubic-bezier(0.42, 0, 0.24, 1)', fill: 'forwards'}
+      );
+      slide.onfinish = () => {
+        viewport.scrollTop = next ?? 0;
+        stopSlide();
+        scheduleAdvance();
+      };
+    }
+
+    function scheduleAdvance() {
+      clearTimeout(timer);
+      const isInteracting = viewport.matches(':focus-within') || (canHover.matches && viewport.matches(':hover'));
+      if (!isVisible || document.hidden || !viewport.classList.contains('is-paged') || isInteracting || slide) return;
+      timer = setTimeout(advance, 6000);
+    }
+
+    function syncViewport() {
+      stopSlide();
+      const isPaged = tabletLayout.matches && rows.length > 1 && !motion.matches;
+      viewport.classList.toggle('is-paged', isPaged);
+      if (isPaged) {
+        const firstRow = chips.filter((_, index) => chipOffsets[index] === rows[0]);
+        firstRowCopy.replaceChildren(...firstRow.map(chip => chip.cloneNode(true)));
+        track.append(firstRowCopy);
+        viewport.tabIndex = 0;
+      } else {
+        firstRowCopy.remove();
+        viewport.removeAttribute('tabindex');
+      }
+      viewport.scrollTop = 0;
+      scheduleAdvance();
+    }
+
+    function updateRows() {
+      const offsets = chips.map(chip => chip.offsetTop);
+      if (offsets.every((offset, index) => offset === chipOffsets[index])) return;
+      chipOffsets = offsets;
+      rows = [...new Set(offsets)];
+      syncViewport();
+    }
+
+    ['focusin', 'focusout', 'mouseenter', 'mouseleave', 'touchstart'].forEach(event => {
+      viewport.addEventListener(event, scheduleAdvance, {passive: true});
+    });
+    motion.addEventListener('change', syncViewport);
+    tabletLayout.addEventListener('change', syncViewport);
+    document.addEventListener('visibilitychange', scheduleAdvance);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        isVisible = entry.intersectionRatio >= 0.5;
+        scheduleAdvance();
+      }, {threshold: 0.5}).observe(viewport);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(updateRows).observe(track);
+    else window.addEventListener('resize', updateRows);
+    updateRows();
+  });
+
   // ============ CARRUSELES (CERTIFICADOS Y PROYECTOS) ============
 
   function positions(track) {
@@ -123,10 +213,28 @@ document.addEventListener('DOMContentLoaded', () => {
       track.scrollTo({left: values[index], behavior: scrollBehavior()});
     };
   }
+  function addCarouselEdgePreview(track, card, side) {
+    const preview = document.createElement('div');
+    preview.className = `carousel-edge-preview ${side}`;
+    preview.inert = true;
+    preview.setAttribute('aria-hidden', 'true');
+    const copy = card.cloneNode(true);
+    copy.querySelectorAll('a').forEach(link => {
+      link.removeAttribute('href');
+      link.removeAttribute('data-demo-video');
+    });
+    preview.append(copy);
+    track.parentElement.append(preview);
+  }
+
   function setupCarouselDots(track, dots, getPositions = positions) {
     if (!track || !dots) return;
     const prev = document.getElementById(track.id === 'certTrack' ? 'certPrev' : 'proyPrev');
     const next = document.getElementById(track.id === 'certTrack' ? 'certNext' : 'proyNext');
+    if (track.childElementCount > 1) {
+      addCarouselEdgePreview(track, track.lastElementChild, 'prev');
+      addCarouselEdgePreview(track, track.firstElementChild, 'next');
+    }
     let values = [];
     function update() {
       const index = nearest(track, values);
@@ -263,8 +371,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  animateOnScroll('.proyecto-card', 0.06);
-  animateOnScroll('.cert-card', 0.05);
+  animateOnScroll('#proyTrack > .proyecto-card', 0.06);
+  animateOnScroll('#certTrack > .cert-card', 0.05);
   animateOnScroll('.skill-block', 0.1);
   animateOnScroll('.sobre-texto, .sobre-fotos', 0.1);
   animateOnScroll('.section-title', 0);
@@ -282,23 +390,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
     updateProgress();
-  }
-
-  // ============ CONTADOR DE PROYECTOS ============
-  const proyectosSection = document.querySelector('#proyectos .section-title');
-  if (proyectosSection) {
-    const count = document.querySelectorAll('.proyecto-card').length;
-    const span = document.createElement('span');
-    span.style.cssText = `
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--mustard);
-      margin-left: 12px;
-      font-weight: 400;
-      letter-spacing: 0.5px;
-    `;
-    span.textContent = `(${count} proyectos)`;
-    proyectosSection.appendChild(span);
   }
 
 });

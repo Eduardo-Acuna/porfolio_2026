@@ -1,21 +1,15 @@
-"""Generate web assets without modifying the original PNG/GIF sources."""
+"""Generate WebP assets and thumbnails from the original images."""
 from pathlib import Path
-import argparse
 import re
-import subprocess
 from PIL import Image
-import imageio_ffmpeg
 
 root = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--images-only', action='store_true', help='Skip converting loading animations')
-args = parser.parse_args()
 sources = [root / 'index.html', root / 'css/style.css', root / 'css/ux.css']
 references = set()
 for source in sources:
     for reference in re.findall(r'assets/img/[^\s\"\'<>)]*\.(?:png|webp)', source.read_text(encoding='utf-8')):
         original = (root / reference).with_suffix('.png')
-        if original.is_file() and original.stem not in {'inicio1', 'inicio-reponsive', 'inicio3', 'sobremi1', 'fondo5', 'logo-vii'}:
+        if original.is_file() and original.stem not in {'inicio1', 'inicio3', 'fondo5', 'logo-vii'}:
             references.add(original.relative_to(root).as_posix())
 for reference in sorted(references):
     source = root / reference
@@ -42,14 +36,3 @@ for reference in re.findall(r'<img\b[^>]*src="(assets/img/(?:certificados|proyec
         image.thumbnail((640, 640), Image.Resampling.LANCZOS)
         image.save(target, 'WEBP', quality=85, method=4)
     print(f'{source.name}: preview {target.stat().st_size} bytes', flush=True)
-
-for name in ([] if args.images_only else ['gif-cargando', 'gif-cargando-reponsive']):
-    source = root / 'assets/img' / f'{name}.gif'
-    target = source.with_suffix('.mp4')
-    subprocess.run([
-        imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'error',
-        '-y', '-i', str(source), '-an', '-vf', 'fps=24',
-        '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
-        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(target),
-    ], check=True)
-    print(f'{source.name}: {source.stat().st_size} -> {target.stat().st_size}', flush=True)
