@@ -1,5 +1,6 @@
 .tools/
 dist/
+/originales-locales/
 .vercel/
 node_modules/
 .env

@@ -5,19 +5,19 @@
   inset: 0;
   z-index: 1000;
   display: grid;
-  place-items: center;
-  background: #fff;
-  overflow: hidden;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: var(--section-bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
 }
-.page-loader > img {
-  width: min(560px, 85vw);
-  height: auto;
-  max-height: 70vh;
-  object-fit: contain;
-  object-position: center;
-  pointer-events: none;
+
+.page-loader .loading-spinner {
+  --loading-spinner-size: 40px;
 }
-.page-loader-caption,
+
 .is-loading > .image-status .image-status-text,
 .cert-modal.is-loading .modal-feedback p {
   /* Keep status announcements accessible without displaying loading labels. */
@@ -31,10 +31,6 @@
   white-space: nowrap;
   border: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-loader > img { visibility: hidden; }
-}
-
 .carousel-btn, .carousel-btn:hover, .scroll-top, .scroll-top:hover, :root[data-theme="dark"] .carousel-btn:hover {
   padding: 0;
   border: 0;
@@ -54,46 +50,86 @@
   height: 60px;
 }
 
+.carousel-edge-preview {
+  display: none;
+  pointer-events: none;
+}
+
 .scroll-top {
   width: 76px;
   height: 76px;
   top: -38px;
 }
 
-@media (max-width: 900px) {
-  .carousel-btn, .proyectos-carousel-wrap .carousel-btn {
-    width: 48px;
-    height: 48px;
-  }
-
-  /* Keep arrows at the carousel edges, aligned with the thumbnails. */
+@media (min-width: 761px) and (max-width: 1199px) {
   .carousel-wrap {
-    --arrow-top: 61px;
-    --arrow-inset: 8px;
+    --arrow-size: 48px;
+    --arrow-shift: calc(var(--arrow-size) / 2 + var(--carousel-controls-gap) + var(--carousel-track-inset));
   }
 
-  .proyectos-carousel-wrap {
-    --arrow-top: 76px;
-    --arrow-inset: 8px;
+  .carousel-wrap .carousel-btn {
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    align-self: flex-start;
+    margin-top: calc(var(--carousel-track-top) + var(--carousel-thumb-height) / 2 - var(--arrow-size) / 2);
+    z-index: 1;
   }
 
-  .carousel-wrap .carousel-btn,
-  .proyectos-carousel-wrap .carousel-btn {
-    top: var(--arrow-top);
+  .carousel-wrap .carousel-btn.prev { translate: var(--arrow-shift); }
+  .carousel-wrap .carousel-btn.next { translate: calc(-1 * var(--arrow-shift)); }
+}
+
+@media (max-width: 760px) {
+  /* Centra las flechas en los bordes visibles de la tarjeta. */
+  .carousel-wrap {
+    --arrow-size: 48px;
+    --card-edge: max(var(--carousel-track-inset), (100% - var(--carousel-card-width)) / 2);
+    --arrow-inset: calc(var(--card-edge) - var(--arrow-size) / 2);
+  }
+
+  .carousel-wrap .carousel-btn {
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    top: calc(var(--carousel-track-top) + var(--carousel-thumb-height) / 2);
     transform: translateY(-50%);
   }
 
-  .carousel-wrap .carousel-btn.prev,
-  .proyectos-carousel-wrap .carousel-btn.prev { left: var(--arrow-inset); }
+  .carousel-wrap .carousel-btn.prev { left: var(--arrow-inset); }
 
-  .carousel-wrap .carousel-btn.next,
-  .proyectos-carousel-wrap .carousel-btn.next { right: var(--arrow-inset); }
+  .carousel-wrap .carousel-btn.next { right: var(--arrow-inset); }
 
-  .carousel-wrap .carousel-btn:hover,
-  .proyectos-carousel-wrap .carousel-btn:hover {
+  .carousel-wrap .carousel-btn:not(:disabled):hover {
     transform: translateY(-50%) scale(1.06);
   }
 
+  .carousel-edge-preview {
+    position: absolute;
+    inset-block: var(--carousel-track-top) var(--carousel-track-bottom);
+    width: max(0px, calc(var(--card-edge) - var(--carousel-track-inset) - var(--carousel-card-gap)));
+    overflow: hidden;
+    filter: grayscale(1);
+    opacity: .45;
+  }
+
+  .carousel-wrap:has(> .carousel-btn.prev:disabled) > .carousel-edge-preview.prev,
+  .carousel-wrap:has(> .carousel-btn.next:disabled) > .carousel-edge-preview.next {
+    display: block;
+  }
+
+  .carousel-edge-preview.prev { left: var(--carousel-track-inset); }
+  .carousel-edge-preview.next { right: var(--carousel-track-inset); }
+
+  .carousel-edge-preview > article {
+    position: absolute;
+    inset-block: 0;
+    width: var(--carousel-card-width);
+  }
+
+  .carousel-edge-preview.prev > article { right: 0; }
+  .carousel-edge-preview.next > article { left: 0; }
+}
+
+@media (max-width: 900px) {
   .scroll-top {
     width: 64px;
     height: 64px;
@@ -106,21 +142,34 @@
   isolation: isolate;
 }
 
+.section-motif {
+  --section-motif: url('../assets/img/fondo-pagina1.webp');
+  --section-motif-width: clamp(180px, 35vw, 480px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--section-motif) left top / var(--section-motif-width) auto no-repeat,
+    var(--section-motif) left bottom / var(--section-motif-width) auto no-repeat;
+  opacity: .18;
+}
+
 .skills-certificados::after, .proyectos::after, .sobre-mi::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('../assets/img/fondo-pagina.webp') right center / clamp(90px, 15vw, 210px) auto no-repeat, url('../assets/img/fondo-pagina1.webp') left bottom / clamp(180px, 35vw, 480px) auto no-repeat;
+  background: url('../assets/img/fondo-pagina.webp') right center / clamp(90px, 15vw, 210px) auto no-repeat;
   opacity: .18;
 }
 
-.proyectos::after {
+.proyectos::after, .proyectos > .section-motif {
   transform: scaleX(-1);
 }
 
-.sobre-mi::after {
+.sobre-mi::after, .sobre-mi > .section-motif {
   left: calc((100% - 100vw) / 2);
   right: calc((100% - 100vw) / 2);
 }
@@ -155,12 +204,6 @@
 
 .skip-link:focus {
   top: 16px;
-}
-
-.hero-name-picture {
-  display: block;
-  width: 100%;
-  max-width: 550px;
 }
 
 .chip .tool-logo {
@@ -258,27 +301,6 @@
   overflow: hidden;
 }
 
-.image-status .loading-animation {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #fff;
-}
-
-.image-status .loading-animation img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  object-position: center;
-  transform: none;
-}
-
 .image-status-text {
   position: relative;
   align-self: end;
@@ -288,40 +310,13 @@
   background: var(--section-bg);
 }
 
-.loading-animation {
-  display: none;
-}
-
-.cert-modal.is-loading .loading-animation {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  background: #fff;
-}
-
-dialog.cert-modal.is-loading .loading-animation img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  object-position: center;
-  aspect-ratio: auto;
-  pointer-events: none;
-}
-
 .modal-stage { position: relative; }
 
 .cert-modal.is-loading:not(.is-demo) .modal-stage {
   width: min(900px, 86vw);
-  height: min(700px, 70dvh);
+  height: min(700px, 70dvh, var(--modal-safe-height));
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .cert-modal.is-loading .modal-feedback {
@@ -342,11 +337,16 @@ dialog.cert-modal.is-loading .loading-animation img {
 
 }
 
+html:has(dialog.cert-modal[open]:not(.is-demo)),
 body.modal-open {
   overflow: hidden;
 }
 
 dialog.cert-modal {
+  --modal-close-top: max(12px, env(safe-area-inset-top, 0px));
+  --modal-close-size: 44px;
+  --modal-close-clearance: calc(var(--modal-close-top) + var(--modal-close-size) + 8px);
+  --modal-safe-height: min(86dvh, calc(100dvh - 2 * var(--modal-close-clearance)));
   position: fixed;
   inset: 0;
   margin: auto;
@@ -356,11 +356,17 @@ dialog.cert-modal {
   height: auto;
   max-height: 86dvh;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink);
   opacity: 1;
   overflow: visible;
+}
+
+dialog.cert-modal:not(.is-demo) {
+  height: fit-content;
+  max-height: var(--modal-safe-height);
+  backdrop-filter: none;
 }
 
 dialog.cert-modal:not([open]) {
@@ -383,9 +389,11 @@ dialog.cert-modal .cert-modal-content {
 }
 
 dialog.cert-modal .cert-modal-close {
-  position: absolute;
-  top: -18px;
-  right: -18px;
+  position: fixed;
+  top: var(--modal-close-top);
+  right: max(12px, env(safe-area-inset-right, 0px));
+  width: var(--modal-close-size);
+  height: var(--modal-close-size);
   margin: 0;
 }
 
@@ -398,7 +406,7 @@ dialog.cert-modal .cert-modal-close {
   min-width: min(320px, 80vw);
   padding: 24px;
   background: var(--white);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 .modal-feedback p:empty {
@@ -409,25 +417,31 @@ dialog.cert-modal .cert-modal-close {
   margin: 16px auto;
 }
 
-.loading-spinner {
-  display: none;
-  width: 30px;
-  height: 30px;
-  margin: 18px auto;
-  border: 3px solid var(--line);
-  border-top-color: var(--ink);
+.loading-spinner, .is-loading > .image-status::before {
+  box-sizing: border-box;
+  width: var(--loading-spinner-size, 30px);
+  height: var(--loading-spinner-size, 30px);
+  border: 2px solid var(--line);
+  border-top-color: var(--mustard);
   border-radius: 50%;
-  animation: loading-spin .8s linear infinite;
+  animation: loading-spin .9s linear infinite;
 }
 
-.cert-modal.is-loading .loading-spinner {
+.is-loading > .image-status::before {
+  --loading-spinner-size: 24px;
+  content: '';
+}
+
+.modal-feedback > .loading-spinner {
+  display: none;
+}
+
+.cert-modal.is-loading .modal-feedback > .loading-spinner {
   display: block;
   position: absolute;
   inset: 0;
   margin: auto;
 }
-
-.cert-modal.is-loading .modal-feedback:has(.loading-animation) .loading-spinner { display: none; }
 
 .cert-modal-img-wrap:empty {
   display: none;
@@ -443,6 +457,10 @@ dialog.cert-modal img, dialog.cert-modal video {
   object-fit: contain;
 }
 
+dialog.cert-modal:not(.is-demo) .cert-modal-img-wrap > img {
+  max-height: var(--modal-safe-height);
+}
+
 @keyframes loading-spin {
   to {
     transform: rotate(360deg);
@@ -452,22 +470,23 @@ dialog.cert-modal img, dialog.cert-modal video {
 
 /* Project demos share the card content and keep the video uncropped. */
 dialog.cert-modal.is-demo {
+  --demo-max-height: 86dvh;
   width: min(1500px, 92vw);
   max-width: 92vw;
+  max-height: var(--demo-max-height);
 }
 
 dialog.cert-modal.is-demo .cert-modal-content {
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: inherit;
   background: var(--white);
-  border-top: 4px solid var(--mustard);
   box-shadow: var(--shadow-xl);
 }
 
 .is-demo .modal-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-  max-height: calc(86dvh - 4px);
+  max-height: var(--demo-max-height);
   overflow: auto;
 }
 
@@ -495,7 +514,7 @@ dialog.cert-modal.is-demo video {
   width: 100%;
   height: 100%;
   aspect-ratio: 16 / 9;
-  max-height: calc(86dvh - 4px);
+  max-height: var(--demo-max-height);
   object-fit: contain;
   pointer-events: none;
 }
@@ -522,22 +541,24 @@ dialog.cert-modal.is-demo video::-webkit-media-controls {
   display: none;
 }
 
-.is-demo .loading-spinner { border-top-color: var(--mustard); }
-
 .demo-details {
+  --card-texture: url('../assets/img/fondo-demo.webp');
   min-width: 0;
   padding: 24px;
-  background: var(--white) url('../assets/img/fondo-demo.webp') center / cover no-repeat;
+  background: var(--white) var(--card-texture) center / cover no-repeat;
   background-blend-mode: multiply;
   color: var(--ink);
   text-align: left;
 }
 
+:root[data-theme="dark"] .demo-details {
+  background: var(--hero-card-bg);
+}
+
 .demo-details h3 {
   margin: 0 36px 12px 0;
-  font-family: var(--font-body);
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -554,36 +575,48 @@ dialog.cert-modal.is-demo video::-webkit-media-controls {
 }
 
 dialog.cert-modal.is-demo .cert-modal-close {
-  top: 12px;
-  right: 12px;
-  width: 38px;
-  height: 38px;
   z-index: 3;
   background: transparent;
   color: #14130F;
   border: 0;
 }
 
-@media (max-width: 900px) {
-  dialog.cert-modal.is-demo {
-    width: 92vw;
-    inset: 50dvh auto auto 50%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-    max-height: 86dvh;
+@media (min-width: 1200px) {
+  dialog.cert-modal.is-demo .cert-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 1199px) {
+  html:has(dialog.cert-modal[open].is-demo) {
+    overflow: hidden;
   }
 
+  dialog.cert-modal.is-demo {
+    --demo-max-height: var(--modal-safe-height);
+    height: fit-content;
+    backdrop-filter: none;
+  }
+
+  .is-demo .modal-stage {
+    min-height: min(300px, var(--demo-max-height));
+  }
+}
+
+@media (max-width: 900px), (max-width: 1199px) and (orientation: portrait) {
   .is-demo .modal-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-items: start;
-    max-height: calc(86dvh - 4px);
   }
 
   .is-demo .modal-stage {
     min-height: 0;
     aspect-ratio: 16 / 9;
-    border-radius: 0 0 22px 22px;
     overflow: hidden;
   }
 
@@ -593,12 +626,6 @@ dialog.cert-modal.is-demo .cert-modal-close {
   dialog.cert-modal.is-demo video {
     height: auto;
     max-height: none;
-  }
-  dialog.cert-modal.is-demo .cert-modal-close {
-    top: -18px;
-    right: -8px;
-    width: 48px;
-    height: 48px;
   }
 }
 
@@ -612,46 +639,16 @@ dialog.cert-modal.is-demo .cert-modal-close {
   margin: 20px 0;
 }
 
-@media (max-width: 820px) {
-  .hero-name-picture {
-    max-width: calc(100% + 32px);
-    width: calc(100% + 32px);
-    margin: 0 -16px 6px;
-  }
-
-  .hero-name-picture .hero-name-img {
-    display: block;
-    max-width: 100%;
-  }
-
-  dialog.cert-modal .cert-modal-close {
-    top: -14px;
-    right: -6px;
-  }
-
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .loading-animation { visibility: hidden; }
   html {
     scroll-behavior: auto;
   }
 
-  .is-loading > .image-status, .loading-spinner {
+  .loading-spinner, .is-loading > .image-status::before {
     animation: none;
   }
 
 }
-.footer-privacy {
-  position: relative;
-  z-index: 1;
-  max-width: var(--max-w);
-  margin: 24px auto 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--mustard);
-  text-align: left;
-}
-
 .privacy-settings {
   padding: 0;
   border: 0;
@@ -661,10 +658,6 @@ dialog.cert-modal.is-demo .cert-modal-close {
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .footer-privacy { text-align: center; }
 }
 
 .privacy-banner {
@@ -687,7 +680,7 @@ dialog.cert-modal.is-demo .cert-modal-close {
 }
 
 .privacy-banner[hidden] { display: none; }
-.privacy-banner h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; }
+.privacy-banner h2 { margin: 0 0 8px; font-size: 18px; }
 .privacy-banner p { margin: 0 0 10px; }
 .privacy-banner summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
 .privacy-banner a { color: var(--mustard-text); text-decoration: underline; overflow-wrap: anywhere; }
@@ -708,7 +701,6 @@ dialog.cert-modal.is-demo .cert-modal-close {
   background: var(--btn-bg);
   border-color: var(--btn-bg);
   color: var(--btn-text);
-  font-family: var(--font-mono);
   font-weight: 700;
 }
 :root[data-theme="dark"] .privacy-actions #privacyReject {

@@ -8,7 +8,7 @@
     <meta name="description" content="Portafolio de Eduardo Acuño G., desarrollador web y software.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.16.0/devicon.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/ux.css">
@@ -16,8 +16,8 @@
   </head>
   <body>
     <div class="page-loader" id="pageLoader" role="status" aria-live="polite" hidden>
-      <img src="assets/img/intro-edu-hd.webp" alt="" aria-hidden="true" width="1280" height="720">
-      <span class="page-loader-caption">Cargando contenido…</span>
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Cargando…</span>
     </div>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -61,40 +61,36 @@
 
         <!-- CONTENIDO DEL HERO -->
         <div class="hero-card">
-          <span class="availability-badge" role="status">
-            <span class="availability-dot" aria-hidden="true"></span>
-            Disponible para trabajar
-          </span>
           <div class="hero-text">
             <h1 class="sr-only">Hola, soy Eduardo Acuño G. — Desarrollador Web/Software</h1>
-            <picture class="hero-name-picture"><source media="(max-width: 820px)" srcset="assets/img/inicio-reponsive.webp" width="720" height="344"><img src="assets/img/inicio1.webp" alt="Hola, soy Eduardo Acuño G." class="hero-name-img" fetchpriority="high" loading="eager" width="1100" height="614" decoding="async"></picture>
+            <img src="assets/img/inicio1.webp" alt="Hola, soy Eduardo Acuño G." class="hero-name-img" fetchpriority="high" loading="eager" width="1100" height="614" decoding="async">
 
             <div class="hero-desc">
 
               <p class="hero-desc-text">Creo aplicaciones web utilizando tecnologías como Angular, PHP, Laravel y PostgreSQL, con un enfoque en soluciones funcionales, modernas y eficientes.</p>
             </div>
             <div class="hero-actions">
-              <div class="socials">
-                <!-- WhatsApp -->
-                <a href="https://wa.me/595972384741" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                  <span>WhatsApp</span>
-                </a>
-                <!-- GitHub -->
-                <a href="https://github.com/Eduardo-Acuna" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                  <span>GitHub</span>
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/eduardo-acuna19" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                  <span>LinkedIn</span>
-                </a>
-              </div>
               <a href="https://drive.google.com/file/d/1isEVLeehmOpAX0PuZeONDQ0e90ZUJ55S/view" target="_blank" rel="noopener noreferrer" class="btn-primary" aria-label="Ver CV en PDF">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
                 DESCARGAR CV
               </a>
+              <div class="socials">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/595972384741" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="https://github.com/Eduardo-Acuna" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/eduardo-acuna19" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                  <!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->
+                  <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                    <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+                  </svg>
+                </a>
+              </div>
 
             </div>
           </div>
@@ -106,35 +102,44 @@
 
       <!-- ================= HABILIDADES + HERRAMIENTAS + CERTIFICADOS ================= -->
       <section id="certificados" class="skills-certificados">
+        <span class="section-motif" aria-hidden="true"></span>
 
         <div class="skills-certificados-grid">
 
           <!-- HABILIDADES TÉCNICAS + HERRAMIENTAS -->
           <div class="skill-block card-container skills-card">
-            <h3 class="block-title"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5 2 12l7 7 2.8-2.8L7.6 12l4.2-4.2L9 5Zm6 0-2.8 2.8 4.2 4.2-4.2 4.2L15 19l7-7-7-7Z"/></svg>Habilidades técnicas</h3>
-            <div class="chip-box">
-              <span class="chip" title="HTML5"><img class="tool-logo" src="assets/img/tools/html5.svg" alt="HTML5" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="CSS3"><img class="tool-logo" src="assets/img/tools/css3.svg" alt="CSS3" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="JavaScript"><img class="tool-logo" src="assets/img/tools/javascript.svg" alt="JavaScript" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="TypeScript"><img class="tool-logo" src="assets/img/tools/typescript.svg" alt="TypeScript" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Java"><img class="tool-logo" src="assets/img/tools/java.svg" alt="Java" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="PHP"><img class="tool-logo" src="assets/img/tools/php.svg" alt="PHP" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Angular"><img class="tool-logo" src="assets/img/tools/angular.svg" alt="Angular" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Laravel"><img class="tool-logo" src="assets/img/tools/laravel.svg" alt="Laravel" width="32" height="32" loading="lazy" decoding="async"></span>
+            <div class="chip-group">
+              <h3 class="block-title" id="skillsTitle"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5 2 12l7 7 2.8-2.8L7.6 12l4.2-4.2L9 5Zm6 0-2.8 2.8 4.2 4.2-4.2 4.2L15 19l7-7-7-7Z"/></svg>Habilidades técnicas</h3>
+              <div class="chip-viewport" role="group" aria-labelledby="skillsTitle">
+                <div class="chip-box">
+                  <span class="chip" title="HTML5"><img class="tool-logo" src="assets/img/tools/html5.svg" alt="HTML5" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="CSS3"><img class="tool-logo" src="assets/img/tools/css3.svg" alt="CSS3" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="JavaScript"><img class="tool-logo" src="assets/img/tools/javascript.svg" alt="JavaScript" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="TypeScript"><img class="tool-logo" src="assets/img/tools/typescript.svg" alt="TypeScript" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Java"><img class="tool-logo" src="assets/img/tools/java.svg" alt="Java" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="PHP"><img class="tool-logo" src="assets/img/tools/php.svg" alt="PHP" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Angular"><img class="tool-logo" src="assets/img/tools/angular.svg" alt="Angular" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Laravel"><img class="tool-logo" src="assets/img/tools/laravel.svg" alt="Laravel" width="32" height="32" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
             </div>
 
-            <h3 class="block-title herramientas-title"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.3 3.2a6 6 0 0 1-7.5 7.9L6 18.9a2.8 2.8 0 1 1-4-4l7.8-7.8a6 6 0 0 1 7.9-7.5l-4 4 2.8 2.8 4.8-3.2Z" transform="translate(1 2) scale(.9)"/></svg>Herramientas que utilizo</h3>
-            <div class="chip-box">
-              <span class="chip" title="Git"><img class="tool-logo" src="assets/img/tools/git.svg" alt="Git" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="GitHub"><img class="tool-logo" src="assets/img/tools/github.svg" alt="GitHub" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Visual Studio Code"><img class="tool-logo" src="assets/img/tools/vscode.svg" alt="Visual Studio Code" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Figma"><img class="tool-logo" src="assets/img/tools/figma.svg" alt="Figma" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Bootstrap"><img class="tool-logo" src="assets/img/tools/bootstrap.svg" alt="Bootstrap" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Docker"><img class="tool-logo" src="assets/img/tools/docker.svg" alt="Docker" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="MySQL"><img class="tool-logo" src="assets/img/tools/mysql.svg" alt="MySQL" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="pgAdmin"><img class="tool-logo" src="assets/img/tools/postgresql.svg" alt="pgAdmin" width="32" height="32" loading="lazy" decoding="async"></span>
-              <span class="chip" title="ChatGPT"><img class="tool-logo" src="assets/img/tools/openai.svg" alt="ChatGPT" width="28" height="28" loading="lazy" decoding="async"></span>
-              <span class="chip" title="Claude"><img class="tool-logo" src="assets/img/tools/claude.svg" alt="Claude" width="28" height="28" loading="lazy" decoding="async"></span>
+            <div class="chip-group">
+              <h3 class="block-title" id="toolsTitle"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.3 3.2a6 6 0 0 1-7.5 7.9L6 18.9a2.8 2.8 0 1 1-4-4l7.8-7.8a6 6 0 0 1 7.9-7.5l-4 4 2.8 2.8 4.8-3.2Z" transform="translate(1 2) scale(.9)"/></svg>Herramientas que utilizo</h3>
+              <div class="chip-viewport" role="group" aria-labelledby="toolsTitle">
+                <div class="chip-box">
+                  <span class="chip" title="Git"><img class="tool-logo" src="assets/img/tools/git.svg" alt="Git" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="GitHub"><img class="tool-logo" src="assets/img/tools/github.svg" alt="GitHub" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Visual Studio Code"><img class="tool-logo" src="assets/img/tools/vscode.svg" alt="Visual Studio Code" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Figma"><img class="tool-logo" src="assets/img/tools/figma.svg" alt="Figma" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Bootstrap"><img class="tool-logo" src="assets/img/tools/bootstrap.svg" alt="Bootstrap" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Docker"><img class="tool-logo" src="assets/img/tools/docker.svg" alt="Docker" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="MySQL"><img class="tool-logo" src="assets/img/tools/mysql.svg" alt="MySQL" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="pgAdmin"><img class="tool-logo" src="assets/img/tools/postgresql.svg" alt="pgAdmin" width="32" height="32" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="ChatGPT"><img class="tool-logo" src="assets/img/tools/openai.svg" alt="ChatGPT" width="28" height="28" loading="lazy" decoding="async"></span>
+                  <span class="chip" title="Claude"><img class="tool-logo" src="assets/img/tools/claude.svg" alt="Claude" width="28" height="28" loading="lazy" decoding="async"></span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -183,7 +188,7 @@
                       <span class="cert-date">C&#243;digo Facilito</span>
                       <span class="cert-date">26 de noviembre de 2026</span>
                     </div>
-                    <a href="assets/img/certificados/Laravel.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado &#8594;</a>
+                    <a href="assets/img/certificados/Laravel.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -197,7 +202,7 @@
                       <span class="cert-date">Delegaciones IIN y LCIK · IEEE Computer Society UNA</span>
                       <span class="cert-date">20 al 31 de julio de 2026</span>
                     </div>
-                    <a href="assets/img/certificados/Introduccion_a_Angular.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Introduccion_a_Angular.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -211,7 +216,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">24 de Octubre de 2024</span>
                     </div>
-                    <a href="assets/img/certificados/Programación_Java_Senior.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Programación_Java_Senior.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -225,7 +230,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">11 de Marzo de 2024</span>
                     </div>
-                    <a href="assets/img/certificados/Programacion_PHP.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Programacion_PHP.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -239,7 +244,7 @@
                       <span class="cert-date">Student Chapter IEEE ITBA</span>
                       <span class="cert-date">Mayo 2024</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_de_Python-IEEE-ITBA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_de_Python-IEEE-ITBA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -253,7 +258,7 @@
                       <span class="cert-date">C&#243;digo Facilito</span>
                       <span class="cert-date">27 de noviembre</span>
                     </div>
-                    <a href="assets/img/certificados/Docker.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado &#8594;</a>
+                    <a href="assets/img/certificados/Docker.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -267,7 +272,7 @@
                       <span class="cert-date">Facultad Politécnica - UNA</span>
                       <span class="cert-date">21 de Febrero 2024</span>
                     </div>
-                    <a href="assets/img/certificados/ORACLE_SQL.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/ORACLE_SQL.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -281,7 +286,7 @@
                       <span class="cert-date">Talleres Donweb</span>
                       <span class="cert-date">Agosto 2023</span>
                     </div>
-                    <a href="assets/img/certificados/Master_Class_de_Java.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Master_Class_de_Java.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -295,7 +300,7 @@
                       <span class="cert-date">Universidad del Norte</span>
                       <span class="cert-date">15 de Febrero de 2023</span>
                     </div>
-                    <a href="assets/img/certificados/TALLER-REDACCION-CIENTIFICA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/TALLER-REDACCION-CIENTIFICA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -309,7 +314,7 @@
                       <span class="cert-date">C&#243;digo Facilito</span>
                       <span class="cert-date">26 de noviembre</span>
                     </div>
-                    <a href="assets/img/certificados/TypeScript.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado &#8594;</a>
+                    <a href="assets/img/certificados/TypeScript.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -323,7 +328,7 @@
                       <span class="cert-date">MITIC</span>
                       <span class="cert-date">1 de Febrero de 2023</span>
                     </div>
-                    <a href="assets/img/certificados/Gestión_de_servicios_en_la_nube.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Gestión_de_servicios_en_la_nube.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -337,7 +342,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">28 de Diciembre de 2023</span>
                     </div>
-                    <a href="assets/img/certificados/LENGUAJE_C.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/LENGUAJE_C.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -351,7 +356,7 @@
                       <span class="cert-date">Código Facilito</span>
                       <span class="cert-date">20 de Junio de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_Profesional_de_Desarrollo_Web-Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_Profesional_de_Desarrollo_Web-Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -365,7 +370,7 @@
                       <span class="cert-date">Código Facilito</span>
                       <span class="cert-date">10 de Junio de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_CSS.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_CSS.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -379,7 +384,7 @@
                       <span class="cert-date">Club de Programación - FIUNA</span>
                       <span class="cert-date">Julio 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_de_GIT_GITHUB.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_de_GIT_GITHUB.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -393,7 +398,7 @@
                       <span class="cert-date">Código Facilito</span>
                       <span class="cert-date">3 de Julio de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_Profesional_de_Base_de_datos_Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_Profesional_de_Base_de_datos_Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -407,7 +412,7 @@
                       <span class="cert-date">MITIC</span>
                       <span class="cert-date">27 de Octubre de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Seguridad_en_APIs.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Seguridad_en_APIs.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -421,7 +426,7 @@
                       <span class="cert-date">FACEN - UNA</span>
                       <span class="cert-date">20 de Setiembre de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Gestión_de_Proyectos-FACEN.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Gestión_de_Proyectos-FACEN.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -435,7 +440,7 @@
                       <span class="cert-date">Facultad Politécnica - UNA</span>
                       <span class="cert-date">15 de Noviembre de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/metaverso_FPUNA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/metaverso_FPUNA.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -449,7 +454,7 @@
                       <span class="cert-date">Código Facilito</span>
                       <span class="cert-date">Nov. 2022</span>
                     </div>
-                    <a href="assets/img/certificados/Curso_Profesional_de_JavaScript_Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/Curso_Profesional_de_JavaScript_Codigo_Facilito.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -463,7 +468,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">8 de Abril de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/DISEÑO_WEB_BOOTSTRAP.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/DISEÑO_WEB_BOOTSTRAP.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -477,7 +482,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">8 de Abril de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/HTML_5.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/HTML_5.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -491,7 +496,7 @@
                       <span class="cert-date">SNPP</span>
                       <span class="cert-date">23 de Mayo de 2022</span>
                     </div>
-                    <a href="assets/img/certificados/MARKETING_DIGITAL_Y_COMERCIO_ELECTRONICO.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado →</a>
+                    <a href="assets/img/certificados/MARKETING_DIGITAL_Y_COMERCIO_ELECTRONICO.webp" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver certificado <span aria-hidden="true">&gt;&gt;</span></a>
                   </div>
                 </article>
 
@@ -505,6 +510,7 @@
       </section>
 
       <section id="proyectos" class="proyectos">
+        <span class="section-motif" aria-hidden="true"></span>
         <h2 class="section-title"><span class="title-row"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a2 2 0 0 0-2 2v2H3a3 3 0 0 0-3 3v3c3.2 1.6 6.5 2.4 10 2.6V12h4v2.6c3.5-.2 6.8-1 10-2.6V9a3 3 0 0 0-3-3h-3V4a2 2 0 0 0-2-2H8Zm1 4V5h6v1H9Z"/><path d="M0 14.2V21a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-6.8a29 29 0 0 1-10 2.4V19h-4v-2.4a29 29 0 0 1-10-2.4Z"/></svg>Proyectos</span></h2>
         <div class="carousel-wrap proyectos-carousel-wrap">
           <button class="carousel-btn prev" id="proyPrev" aria-label="Anterior"><img src="assets/img/icono-izq.webp" alt="" width="44" height="44" decoding="async"></button>
@@ -519,11 +525,11 @@
                 <h3>Cursos APY</h3>
                 <p class="proyecto-desc">Plataforma gratuita de preparación para el ingreso a Bachilleratos Técnicos y las Becas Itaipú, con teoría, ejercicios y simulacros con corrección instantánea.</p>
                 <ul class="proyecto-tech" aria-label="Tecnologías">
-                  <li class="tech-tag tag-html"><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</li>
-                  <li class="tech-tag tag-css"><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</li>
-                  <li class="tech-tag tag-js"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
-                  <li class="tech-tag tag-php"><i class="devicon-php-plain" aria-hidden="true"></i>PHP</li>
-                  <li class="tech-tag tag-mysql"><i class="devicon-mysql-plain" aria-hidden="true"></i>MySQL</li>
+                  <li class="tech-tag tag-html" title="HTML5"><i class="devicon-html5-plain" aria-hidden="true"></i><span class="sr-only">HTML5</span></li>
+                  <li class="tech-tag tag-css" title="CSS3"><i class="devicon-css3-plain" aria-hidden="true"></i><span class="sr-only">CSS3</span></li>
+                  <li class="tech-tag tag-js" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="sr-only">JavaScript</span></li>
+                  <li class="tech-tag tag-php" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="sr-only">PHP</span></li>
+                  <li class="tech-tag tag-mysql" title="MySQL"><i class="devicon-mysql-plain" aria-hidden="true"></i><span class="sr-only">MySQL</span></li>
                 </ul>
                 <div class="proyecto-links">
                   <a href="assets/img/proyectos/gif-apy1.mp4" class="btn-demo" data-demo-video="assets/img/proyectos/gif-apy1.mp4" rel="noopener noreferrer">
@@ -547,12 +553,12 @@
                 <h3>etech — Tienda de tecnología</h3>
                 <p class="proyecto-desc">Aplicación web para comprar computadoras, componentes y accesorios tecnológicos. Permite explorar productos, gestionar el carrito y consultar pedidos. Incluye un panel administrativo para gestionar productos, categorías, usuarios y ventas.</p>
                 <ul class="proyecto-tech" aria-label="Tecnologías">
-                  <li class="tech-tag tag-php"><i class="devicon-php-plain" aria-hidden="true"></i>PHP</li>
-                  <li class="tech-tag tag-mysql"><i class="devicon-mysql-plain" aria-hidden="true"></i>MySQL</li>
-                  <li class="tech-tag tag-html"><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</li>
-                  <li class="tech-tag tag-css"><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</li>
-                  <li class="tech-tag tag-js"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
-                  <li class="tech-tag tag-bootstrap"><i class="devicon-bootstrap-plain" aria-hidden="true"></i>Bootstrap 5</li>
+                  <li class="tech-tag tag-php" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="sr-only">PHP</span></li>
+                  <li class="tech-tag tag-mysql" title="MySQL"><i class="devicon-mysql-plain" aria-hidden="true"></i><span class="sr-only">MySQL</span></li>
+                  <li class="tech-tag tag-html" title="HTML5"><i class="devicon-html5-plain" aria-hidden="true"></i><span class="sr-only">HTML5</span></li>
+                  <li class="tech-tag tag-css" title="CSS3"><i class="devicon-css3-plain" aria-hidden="true"></i><span class="sr-only">CSS3</span></li>
+                  <li class="tech-tag tag-js" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="sr-only">JavaScript</span></li>
+                  <li class="tech-tag tag-bootstrap" title="Bootstrap 5"><i class="devicon-bootstrap-plain" aria-hidden="true"></i><span class="sr-only">Bootstrap 5</span></li>
                 </ul>
                 <div class="proyecto-links">
                   <a href="assets/img/proyectos/gif-etech-web.mp4" class="btn-demo" data-demo-video="assets/img/proyectos/gif-etech-web.mp4" rel="noopener noreferrer">
@@ -576,8 +582,8 @@
                 <h3>eTech — Gestor de Inventario</h3>
                 <p class="proyecto-desc">Aplicación de escritorio para administrar productos, categorías y stock de una tienda tecnológica. Permite registrar movimientos de inventario y consultar reportes de ventas, con datos compartidos con la tienda web.</p>
                 <ul class="proyecto-tech" aria-label="Tecnologías">
-                  <li class="tech-tag tag-java"><i class="devicon-java-plain" aria-hidden="true"></i>Java 17</li>
-                  <li class="tech-tag tag-mysql"><i class="devicon-mysql-plain" aria-hidden="true"></i>MySQL</li>
+                  <li class="tech-tag tag-java" title="Java 17"><i class="devicon-java-plain" aria-hidden="true"></i><span class="sr-only">Java 17</span></li>
+                  <li class="tech-tag tag-mysql" title="MySQL"><i class="devicon-mysql-plain" aria-hidden="true"></i><span class="sr-only">MySQL</span></li>
                 </ul>
                 <div class="proyecto-links">
                   <a href="assets/img/proyectos/gif-etech.mp4" class="btn-demo" data-demo-video="assets/img/proyectos/gif-etech.mp4" rel="noopener noreferrer">
@@ -601,12 +607,12 @@
                 <h3>uniT — Gestor Académico</h3>
                 <p class="proyecto-desc">Aplicación web para organizar materias, tareas y horarios de clases. Permite gestionar pendientes, buscar libros y guardar bibliografía en un espacio personal.</p>
                 <ul class="proyecto-tech" aria-label="Tecnologías">
-                  <li class="tech-tag tag-laravel"><i class="devicon-laravel-plain" aria-hidden="true"></i>Laravel</li>
-                  <li class="tech-tag tag-php"><i class="devicon-php-plain" aria-hidden="true"></i>PHP</li>
-                  <li class="tech-tag tag-blade">Blade</li>
-                  <li class="tech-tag tag-tailwind"><i class="devicon-tailwindcss-original" aria-hidden="true"></i>Tailwind CSS</li>
-                  <li class="tech-tag tag-js"><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
-                  <li class="tech-tag tag-sqlite"><i class="devicon-sqlite-plain" aria-hidden="true"></i>SQLite</li>
+                  <li class="tech-tag tag-laravel" title="Laravel"><i class="devicon-laravel-plain" aria-hidden="true"></i><span class="sr-only">Laravel</span></li>
+                  <li class="tech-tag tag-php" title="PHP"><i class="devicon-php-plain" aria-hidden="true"></i><span class="sr-only">PHP</span></li>
+                  <li class="tech-tag tag-blade" title="Blade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><span class="sr-only">Blade</span></li>
+                  <li class="tech-tag tag-tailwind" title="Tailwind CSS"><i class="devicon-tailwindcss-original" aria-hidden="true"></i><span class="sr-only">Tailwind CSS</span></li>
+                  <li class="tech-tag tag-js" title="JavaScript"><i class="devicon-javascript-plain" aria-hidden="true"></i><span class="sr-only">JavaScript</span></li>
+                  <li class="tech-tag tag-sqlite" title="SQLite"><i class="devicon-sqlite-plain" aria-hidden="true"></i><span class="sr-only">SQLite</span></li>
                 </ul>
                 <div class="proyecto-links">
 
@@ -631,10 +637,10 @@
                 <h3>Ticket</h3>
                 <p class="proyecto-desc">Plataforma web para la gestión y venta de entradas para eventos. Incluye administración de eventos, categorías, compra de entradas, control de disponibilidad, autenticación de usuarios y panel administrativo para la gestión completa del sistema.</p>
                 <ul class="proyecto-tech" aria-label="Tecnologías">
-                  <li class="tech-tag tag-laravel"><i class="devicon-laravel-plain" aria-hidden="true"></i>Laravel</li>
-                  <li class="tech-tag tag-angular"><i class="devicon-angularjs-plain" aria-hidden="true"></i>Angular</li>
-                  <li class="tech-tag tag-mysql"><i class="devicon-mysql-plain" aria-hidden="true"></i>MySQL</li>
-                  <li class="tech-tag tag-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4"></path><path d="M20 16H7M11 12l-4 4 4 4"></path></svg>REST API</li>
+                  <li class="tech-tag tag-laravel" title="Laravel"><i class="devicon-laravel-plain" aria-hidden="true"></i><span class="sr-only">Laravel</span></li>
+                  <li class="tech-tag tag-angular" title="Angular"><i class="devicon-angularjs-plain" aria-hidden="true"></i><span class="sr-only">Angular</span></li>
+                  <li class="tech-tag tag-mysql" title="MySQL"><i class="devicon-mysql-plain" aria-hidden="true"></i><span class="sr-only">MySQL</span></li>
+                  <li class="tech-tag tag-rest" title="REST API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4"></path><path d="M20 16H7M11 12l-4 4 4 4"></path></svg><span class="sr-only">REST API</span></li>
                 </ul>
                 <div class="proyecto-links">
                   <a href="assets/img/proyectos/gif-ticket.mp4" class="btn-demo" data-demo-video="assets/img/proyectos/gif-ticket.mp4" rel="noopener noreferrer">
@@ -657,6 +663,7 @@
 
       <!-- ================= SOBRE MI ================= -->
       <section id="sobre-mi" class="sobre-mi">
+        <span class="section-motif" aria-hidden="true"></span>
         <h2 class="section-title"><span class="title-row"><svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="6"/><path d="M12 15C5.4 15 2 18 2 22v2h20v-2c0-4-3.4-7-10-7Z"/></svg>Sobre mí…</span></h2>
         <div class="sobre-grid reverse">
           <div class="sobre-texto">
@@ -687,28 +694,31 @@
 
         <div class="footer-brand">
           <div class="footer-title footer-brand-title"><img src="assets/img/fondo5.webp" alt="Eduardo Acuño" class="footer-logo-img" width="292" height="193" loading="lazy" decoding="async"></div>
-          <div class="footer-copyright">
-            <p class="footer-text">© 2026 Eduardo Acuño G.</p>
-            <p class="footer-text"> Todos los derechos reservados.</p>
-          </div>
           <div class="footer-socials">
             <a href="https://www.instagram.com/eddu_accu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
+              </svg>
             </a>
             <a href="https://github.com/Eduardo-Acuna" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
             </a>
             <a href="https://www.linkedin.com/in/eduardo-acuna19" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
             </a>
             <a href="https://wa.me/595972384741" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
             </a>
             <a href="https://pixabay.com/users/eduardo807-3300327/" target="_blank" rel="noopener noreferrer" aria-label="Pixabay">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V7h4a4 4 0 1 1 0 8H3M13 7l8 8M21 7l-8 8"/></svg>
-            </a>
-            <a href="https://www.mixcloud.com/EDU807/" target="_blank" rel="noopener noreferrer" aria-label="Mixcloud">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.462 8.596l1.372 6.49h.319l1.372-6.49h2.462v6.808H6.742v-5.68l.232-.81h-.402l-1.43 6.49H2.854l-1.44-6.49h-.391l.222.81v5.68H0V8.596zM24 8.63v1.429L21.257 12 24 13.941v1.43l-3.235-2.329h-.348l-3.226 2.329v-1.43l2.734-1.94-2.733-1.942V8.63l3.225 2.338h.348zm-7.869 2.75v1.24H9.304v-1.24z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 0a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2Zm10.193 5.5h2.499l1.967 2.872L18.854 5.5h2.482l-3.579 4.592 3.91 4.813h-2.638l-2.395-3.064-2.15 3.064h-2.579l3.579-4.813zm-5.045.004c1.32.033 2.42.49 3.3 1.371.879.881 1.335 1.986 1.37 3.317-.035 1.331-.491 2.441-1.37 3.328-.88.887-1.98 1.346-3.3 1.38H4.346v3.768H2.5v-8.476c.032-1.33.486-2.436 1.359-3.317.873-.88 1.97-1.338 3.29-1.37Zm0 1.864c-.797.02-1.46.294-1.985.823-.525.53-.797 1.196-.817 2v2.847h2.802c.808-.019 1.476-.294 2.003-.826.528-.532.8-1.206.82-2.02-.02-.805-.292-1.47-.82-2-.527-.53-1.195-.805-2.003-.824Z"/>
+              </svg>
             </a>
           </div>
         </div>
@@ -732,29 +742,11 @@
           </div>
         </div>
 
-        <nav class="footer-nav" aria-label="Navegación del pie de página">
-          <p class="footer-title">Navegación</p>
-          <a href="#inicio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></svg>
-            <span>Inicio</span>
-          </a>
-          <a href="#certificados">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="m8.5 13-1.5 9 5-3 5 3-1.5-9"></path></svg>
-            <span>Certificados</span>
-          </a>
-          <a href="#proyectos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a24 24 0 0 0 18 0M12 12v3"></path></svg>
-            <span>Proyectos</span>
-          </a>
-          <a href="#sobre-mi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
-            <span>Sobre mí</span>
-          </a>
-        </nav>
-
-      </div>
-      <div class="footer-privacy">
-        <button type="button" class="privacy-settings" id="privacySettings">Privacidad y preferencias</button>
+        <div class="footer-legal">
+          <p class="footer-text">© 2026 Eduardo Acuño G.</p>
+          <p class="footer-text">Todos los derechos reservados.</p>
+          <button type="button" class="privacy-settings" id="privacySettings">Privacidad y preferencias</button>
+        </div>
       </div>
     </footer>
 
